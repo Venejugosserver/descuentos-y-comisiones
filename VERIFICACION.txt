@@ -1,0 +1,33 @@
+VENEJUGOS 2015 — DESCUENTOS Y COMISIONES V5
+Verificación técnica del 15/12/2026. Datos de movimiento 01–09/12/2026.
+
+CARGA ORIGINAL
+- Seis archivos reales leídos en Chromium mediante el mismo lector local de V5.
+- Mobilvendor: 8.619 renglones VT y 167 NC para cruce de detalle.
+- Módulo B (XLS BIFF5): 1.030 renglones de venta y 27 devoluciones.
+- Precios detallista: 1.891 registros; 28 encabezados repetidos descartados.
+- Precios mayorista: 131 registros.
+- Devoluciones: 144 filas informadas, 134 completas incluidas (87 parciales, 21 pronto pago, 26 otras financieras); 10 no completas en auditoría.
+- Devoluciones totales: 17 registros incluidos.
+- Consolidado: 9.827 movimientos, 9.649 renglones de venta, 1.828 facturas de venta por módulo/documento/cliente, 178 movimientos de devolución y notas financieras.
+
+CONCILIACIÓN ARITMÉTICA INDEPENDIENTE
+- Mobilvendor: bruto USD 271.837,5592; descuento 3.500,9421; neto 268.336,6171. Contraste independiente con columnas 17,22,23,26 mediante openpyxl; diferencia máxima USD 0,0002.
+- Módulo B: bruto USD 21.846,4462; descuento 170,2882; neto 21.676,18; devoluciones 574,27. Contraste independiente de registros numéricos BIFF5: coincidencia dentro de USD 0,01.
+- Totales combinados de venta (antes de notas): bruto 293.684,0054; descuentos 3.671,2303; neto 290.012,7971. Las diferencias de redondeo por renglón son inferiores a un centavo.
+- 23 devoluciones de Módulo B son de meses anteriores confirmados.
+
+PRUEBAS DE NAVEGADOR
+- Pestaña Facturas: 1.828 facturas, expansión de detalle y prueba de vendedor + línea + fechas; búsqueda de factura Módulo B.
+- Carga múltiple de seis Excel: ejecución completa, JSON descargado y comparación exacta de filas contra la instantánea de entrega.
+- Rechazo de carga faltante y de un archivo incorrecto en el espacio de Módulo B; conservación de la última instantánea correcta.
+- Flujo GitHub simulado: prueba de conexión, confirmación, rama y SHA, PUT JSON, lectura posterior, bloqueo de repositorio público, borrado del token. No se transmitieron datos o credenciales reales.
+- Revisión visual de General, Facturas, Carga de datos y GitHub. Sin errores JavaScript en las pruebas; el navegador del entorno bloquea navegación real a URLs, por lo que se cargó el HTML y sus scripts directamente para las pruebas. No se verificó un despliegue real.
+
+INCIDENCIAS COMERCIALES DEL CORTE (no bloquean la carga; revisar antes de uso contable)
+- 3.076 renglones de venta sin referencia validada; incluye casos de lista no informada.
+- 15 posibles duplicados de venta conservados.
+- 90 notas de devolución/financieras sin factura MV localizada; además 23 retornos de B sin venta del corte (fecha original informada). Las 17 devoluciones totales no tienen la venta original en el archivo MV suministrado.
+- 4 notas de pronto pago vinculadas difieren del 2% teórico; 1 parcial sin detalle de productos.
+- 9 movimientos B con desactivar=1, conservados a falta de significado confirmado.
+- No se calculan comisiones sin reglas; BCV en vivo y publicación privada todavía no probados.
